@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:," />
-  <title>打字王爭霸戰 — 三年級趣味打字對決（含直式注音＆魔王戰）</title>
+  <title>打字王爭霸戰 — 三年級趣味打字對決（含直式注音＆英文中譯＆魔王戰）</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
@@ -61,6 +61,7 @@
       border-bottom-width: 1px;
     }
 
+    /* 台灣課本標準直式注音排版（跨瀏覽器直排對齊） */
     .bopomofo-word {
       display: inline-flex;
       flex-wrap: wrap;
@@ -68,24 +69,49 @@
       align-items: center;
       gap: 0.45em;
       font-family: "BiauKai", "DFKai-SB", "標楷體", "Noto Sans TC", sans-serif;
-      line-height: 1.25;
+      line-height: 1.2;
     }
-    .bopomofo-word ruby {
-      ruby-position: right;
-      ruby-position: inter-character;
-      -webkit-ruby-position: inter-character;
-      ruby-align: center;
+    .zy-char-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
     }
-    .bopomofo-word rt {
-      font-size: 0.36em;
+    .zy-kanji {
+      line-height: 1.1;
+    }
+    .zy-col {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 0.34em;
       font-weight: 700;
       color: #4f46e5;
       line-height: 1.05;
-      letter-spacing: -0.05em;
       font-family: "Noto Sans TC", sans-serif;
+      min-width: 1.1em;
     }
-    .boss-mode .bopomofo-word rt {
+    .boss-mode .zy-col {
       color: #e11d48;
+    }
+    .zy-neutral {
+      font-size: 0.85em;
+      line-height: 0.6;
+      margin-bottom: 1px;
+    }
+    .zy-body {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .zy-tone {
+      position: absolute;
+      right: -0.68em;
+      bottom: 0.05em;
+      font-size: 0.9em;
+      line-height: 1;
     }
     .bopomofo-chip {
       display: inline-flex;
@@ -93,15 +119,9 @@
       gap: 3px;
       font-family: "BiauKai", "DFKai-SB", "標楷體", "Noto Sans TC", sans-serif;
     }
-    .bopomofo-chip ruby {
-      ruby-position: right;
-      ruby-position: inter-character;
-      -webkit-ruby-position: inter-character;
-    }
-    .bopomofo-chip rt {
+    .bopomofo-chip .zy-col {
       font-size: 0.55em;
       color: #6366f1;
-      line-height: 1;
     }
 
     @keyframes popIn {
@@ -144,7 +164,7 @@
           <h1 class="text-lg sm:text-xl font-black tracking-tight bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 bg-clip-text text-transparent">
             打字王爭霸戰
           </h1>
-          <p class="text-[11px] font-bold text-slate-500 -mt-0.5">國小三年級專版 · 直式注音＆2v1魔王戰</p>
+          <p class="text-[11px] font-bold text-slate-500 -mt-0.5">國小三年級專版 · 直式注音＆英文中譯＆2v1魔王戰</p>
         </div>
       </div>
 
@@ -170,13 +190,13 @@
     <section id="viewHome" class="max-w-5xl mx-auto animate-pop">
       <div class="text-center mb-8 sm:mb-10">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs sm:text-sm font-bold shadow-md mb-4 animate-float">
-          <span>✨ 教室即時連線對決 · 100個三年級注音詞庫 ✨</span>
+          <span>✨ 教室即時連線對決 · 英文附中文提示＆100個三年級注音詞庫 ✨</span>
         </div>
         <h2 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight mb-3">
           選擇你的<span class="bg-gradient-to-r from-indigo-600 to-pink-500 bg-clip-text text-transparent">參戰身分</span>
         </h2>
         <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-medium">
-          支援英文單字（自動小寫容錯）、中文詞語（附課本直式注音）與「雙人聯手 VS 老師魔王戰」！
+          支援英文單字（自動小寫容錯＋中文意思提示）、中文詞語（附課本直式注音）與「雙人聯手 VS 老師魔王戰」！
         </p>
       </div>
 
@@ -238,8 +258,8 @@
         </div>
         <div class="glass-card rounded-2xl p-3.5">
           <div class="text-xl mb-1">🔤</div>
-          <div class="text-xs font-black text-slate-800">英文小寫容錯</div>
-          <div class="text-[11px] text-slate-500">按到大寫鎖定也不怕</div>
+          <div class="text-xs font-black text-slate-800">英文附中文意思</div>
+          <div class="text-[11px] text-slate-500">邊打字邊記單字＆小寫容錯</div>
         </div>
         <div class="glass-card rounded-2xl p-3.5">
           <div class="text-xl mb-1">👹</div>
@@ -344,7 +364,7 @@
                 <label class="block text-[11px] font-bold text-rose-800 mb-1">魔王戰題庫</label>
                 <select id="bossSubLangSelect" class="w-full px-2.5 py-2 rounded-xl bg-white border border-rose-300 text-xs font-bold text-slate-800 focus:outline-none">
                   <option value="zh">🀄 三年級中文詞語 (含注音)</option>
-                  <option value="en">🔤 三年級英文單字 (全小寫)</option>
+                  <option value="en">🔤 三年級英文單字 (含中譯)</option>
                 </select>
               </div>
               <div>
@@ -370,8 +390,8 @@
               <label class="text-xs font-bold text-slate-600">3. 題庫內容（可自由編輯增刪）</label>
               <button id="btnResetWords" type="button" class="text-[11px] font-bold text-indigo-600 hover:underline cursor-pointer">恢復三年級預設題庫</button>
             </div>
-            <p id="zhFormatHint" class="hidden text-[11px] text-indigo-600 font-bold mb-1.5 bg-indigo-50 px-2.5 py-1 rounded-lg">
-              💡 中文格式：「國字|注音1 注音2」（例如：蘋果|ㄆㄧㄥˊ ㄍㄨㄛˇ），直接打國字也會自動顯示！
+            <p id="formatHintText" class="text-[11px] text-indigo-600 font-bold mb-1.5 bg-indigo-50 px-2.5 py-1 rounded-lg">
+              💡 英文格式：「英文|中文意思」（例如：apple|蘋果），只打英文單字也可以！
             </p>
             <textarea id="wordBankTextarea" rows="4"
               class="w-full p-3 rounded-xl bg-white border-2 border-slate-200 focus:border-indigo-500 focus:outline-none text-xs font-bold text-slate-700 leading-relaxed"
@@ -525,7 +545,7 @@
             <span id="teacherBossComboBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-black">🔥 0 連擊</span>
           </div>
 
-          <div class="boss-keycap-box py-6 px-6 mb-5 min-h-[130px] flex flex-col items-center justify-center">
+          <div class="boss-keycap-box py-6 px-6 mb-5 min-h-[145px] flex flex-col items-center justify-center">
             <div id="teacherBossTargetDisplay" class="text-4xl sm:text-5xl font-black text-slate-900 tracking-wide">
               準備開始
             </div>
@@ -615,7 +635,7 @@
             </div>
           </div>
 
-          <div id="studentWordCard" class="keycap-box py-7 px-6 mb-6 min-h-[145px] flex flex-col items-center justify-center transition-all">
+          <div id="studentWordCard" class="keycap-box py-7 px-6 mb-6 min-h-[160px] flex flex-col items-center justify-center transition-all">
             <div id="studentTargetWordDisplay" class="text-4xl sm:text-6xl font-black text-slate-900 tracking-wide">
               apple
             </div>
@@ -665,14 +685,21 @@
     (function () {
       "use strict";
 
+      // 50個三年級基礎英文單字（含中文意思提示）
       const DEFAULT_EN_WORDS = [
-        "apple","book","cat","dog","egg","fish","girl","boy","hat","ice",
-        "juice","kite","lion","milk","nose","orange","pig","queen","rabbit","sun",
-        "tiger","uncle","van","water","box","yellow","zebra","ball","cake","desk",
-        "ear","frog","green","hand","ink","jump","king","leg","moon","name",
-        "open","pen","red","star","tree","up","very","walk","yes","zoo"
+        "apple|蘋果","book|書本","cat|貓","dog|狗","egg|蛋",
+        "fish|魚","girl|女孩","boy|男孩","hat|帽子","ice|冰",
+        "juice|果汁","kite|風箏","lion|獅子","milk|牛奶","nose|鼻子",
+        "orange|柳橙","pig|豬","queen|皇后","rabbit|兔子","sun|太陽",
+        "tiger|老虎","uncle|叔叔","van|廂型車","water|水","box|箱子",
+        "yellow|黃色","zebra|斑馬","ball|球","cake|蛋糕","desk|書桌",
+        "ear|耳朵","frog|青蛙","green|綠色","hand|手","ink|墨水",
+        "jump|跳","king|國王","leg|腿","moon|月亮","name|名字",
+        "open|打開","pen|原子筆","red|紅色","star|星星","tree|樹",
+        "up|向上","very|非常","walk|走路","yes|是的","zoo|動物園"
       ];
 
+      // 100個三年級中文詞語（80個兩字詞語 + 20個三字以上詞語）
       const RAW_ZH_LIST = [
         "蘋果|ㄆㄧㄥˊ ㄍㄨㄛˇ","香蕉|ㄒㄧㄤ ㄐㄧㄠ","西瓜|ㄒㄧ ㄍㄨㄚ","草莓|ㄘㄠˇ ㄇㄟˊ","葡萄|ㄆㄨˊ ㄊㄠˊ",
         "橘子|ㄐㄩˊ ㄗ˙","書包|ㄕㄨ ㄅㄠ","鉛筆|ㄑㄧㄢ ㄅㄧˇ","尺子|ㄔˇ ㄗ˙","課本|ㄎㄜˋ ㄅㄣˇ",
@@ -819,11 +846,30 @@
         }, 2800);
       }
 
-      // 無反斜線跳脫的 HTML 安全轉換
       function escapeHTML(str) {
         const d = document.createElement("div");
         d.textContent = String(str);
         return d.innerHTML;
+      }
+
+      function formatZhuyinColumnHTML(zyStr) {
+        const raw = String(zyStr || "").trim();
+        if (!raw) return "";
+        const isNeutral = raw.indexOf("˙") !== -1;
+        let tone = "";
+        const toneMatch = raw.match(/[ˊˇˋ]/);
+        if (toneMatch) tone = toneMatch[0];
+        const symbols = raw.replace(/[˙ˊˇˋ]/g, "").split("");
+        let html = "<span class='zy-col'>";
+        if (isNeutral) {
+          html += "<span class='zy-neutral'>˙</span>";
+        }
+        html += "<span class='zy-body'>" + symbols.map(escapeHTML).join("<br>");
+        if (tone) {
+          html += "<span class='zy-tone'>" + escapeHTML(tone) + "</span>";
+        }
+        html += "</span></span>";
+        return html;
       }
 
       function renderRubyWordHTML(wordItem, isSmallChip) {
@@ -841,11 +887,7 @@
         let inner = "";
         chars.forEach(function (ch, idx) {
           const zy = zArr[idx] || "";
-          if (zy) {
-            inner += "<ruby>" + escapeHTML(ch) + "<rt>" + escapeHTML(zy) + "</rt></ruby>";
-          } else {
-            inner += "<span>" + escapeHTML(ch) + "</span>";
-          }
+          inner += "<span class='zy-char-box'><span class='zy-kanji'>" + escapeHTML(ch) + "</span>" + formatZhuyinColumnHTML(zy) + "</span>";
         });
         return "<div class='" + wrapClass + "'>" + inner + "</div>";
       }
@@ -979,8 +1021,8 @@
           setGameMode("boss");
           showToast("已進入「老師當魔王 (2v1)」演示模式！直接按開始對戰即可體驗", "success");
         } else {
-          setGameMode("zh");
-          showToast("已進入單機測試模式，並載入 100 個三年級注音詞庫！", "success");
+          setGameMode("en");
+          showToast("已進入單機測試模式！英文單字已附中文意思提示", "success");
         }
       }
 
@@ -1056,16 +1098,29 @@
         return gameMode === "boss" ? bossSubLang : gameMode;
       }
 
+      // 取得題目的純目標字串（用於比對答案，例如 "apple|蘋果" -> "apple"）
+      function getTargetPlainText(item) {
+        const raw = typeof item === "string" ? item : item.text;
+        return raw.split("|")[0].trim();
+      }
+
+      // 取得英文題目的中文意思（例如 "apple|蘋果" -> "蘋果"）
+      function getTargetEnMeaning(item) {
+        const raw = typeof item === "string" ? item : item.text;
+        const parts = raw.split("|");
+        return parts[1] ? parts[1].trim() : "";
+      }
+
       function refreshWordBankEditor() {
         const lang = getActiveLanguage();
         const textarea = document.getElementById("wordBankTextarea");
-        const hint = document.getElementById("zhFormatHint");
+        const hint = document.getElementById("formatHintText");
 
         if (lang === "en") {
-          hint.classList.add("hidden");
-          textarea.value = customEnWords.join(", ");
+          hint.textContent = "💡 英文格式：「英文|中文意思」（例如：apple|蘋果），只打英文單字也可以！";
+          textarea.value = customEnWords.join("\n");
         } else {
-          hint.classList.remove("hidden");
+          hint.textContent = "💡 中文格式：「國字|注音1 注音2」（例如：蘋果|ㄆㄧㄥˊ ㄍㄨㄛˇ），直接打國字也會自動顯示！";
           textarea.value = customZhWords.map(function (w) { return w.text + "|" + w.zhuyin.join(" "); }).join("\n");
         }
         renderWordPreviewChips();
@@ -1077,7 +1132,12 @@
         if (!raw) return;
 
         if (lang === "en") {
-          const list = raw.split(/[\n,，、\s]+/).map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+          const list = raw.split(/[\n,，、]+/).map(function (s) {
+            const parts = s.split("|");
+            const en = (parts[0] || "").trim().toLowerCase();
+            const zh = parts[1] ? parts[1].trim() : "";
+            return en ? (zh ? (en + "|" + zh) : en) : "";
+          }).filter(Boolean);
           if (list.length > 0) customEnWords = list;
         } else {
           const lines = raw.split(/[\n,，、]+/).map(function (s) { return s.trim(); }).filter(Boolean);
@@ -1114,12 +1174,16 @@
         if (lang === "en") {
           badge.textContent = "共 " + customEnWords.length + " 個單字";
           container.innerHTML = customEnWords.map(function (w) {
-            return "<span class='px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700'>" + escapeHTML(w) + "</span>";
+            const en = getTargetPlainText(w);
+            const zh = getTargetEnMeaning(w);
+            return "<span class='px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700'>" +
+              escapeHTML(en) + (zh ? (" <span class='text-indigo-600 font-normal'>(" + escapeHTML(zh) + ")</span>") : "") +
+              "</span>";
           }).join("");
         } else {
           badge.textContent = "共 " + customZhWords.length + " 個中文詞語";
           container.innerHTML = customZhWords.map(function (w) {
-            return "<span class='px-2.5 py-1 rounded-lg bg-white border border-indigo-100 text-sm font-bold text-slate-800'>" + renderRubyWordHTML(w, true) + "</span>";
+            return "<span class='px-2.5 py-1.5 rounded-lg bg-white border border-indigo-100 text-sm font-bold text-slate-800'>" + renderRubyWordHTML(w, true) + "</span>";
           }).join("");
         }
       }
@@ -1477,10 +1541,6 @@
         broadcastLobbyState();
       }
 
-      function getTargetPlainText(item) {
-        return typeof item === "string" ? item : item.text;
-      }
-
       function renderTeacherBossWord() {
         const currentItem = teacherBossState.wordList[teacherBossState.wordIndex];
         const displayEl = document.getElementById("teacherBossTargetDisplay");
@@ -1489,7 +1549,10 @@
         if (bossSubLang === "zh") {
           displayEl.innerHTML = renderRubyWordHTML(currentItem, false);
         } else {
-          displayEl.textContent = getTargetPlainText(currentItem).toLowerCase();
+          const word = getTargetPlainText(currentItem).toLowerCase();
+          const meaning = getTargetEnMeaning(currentItem);
+          displayEl.innerHTML = "<div>" + escapeHTML(word) + "</div>" +
+            (meaning ? "<div class='text-xl sm:text-2xl font-bold text-rose-600 mt-1.5'>" + escapeHTML(meaning) + "</div>" : "");
         }
       }
 
@@ -1897,8 +1960,9 @@
           document.getElementById("studentInputHintText").textContent = "請看著上方的注音打出國字，打完按 Enter 或空白鍵送出";
         } else {
           const word = getTargetPlainText(currentItem).toLowerCase();
+          const meaning = getTargetEnMeaning(currentItem);
           const typed = document.getElementById("studentTypingInput").value.toLowerCase();
-          let html = "";
+          let html = "<div>";
           for (let i = 0; i < word.length; i++) {
             if (i < typed.length) {
               if (typed[i] === word[i]) {
@@ -1909,6 +1973,10 @@
             } else {
               html += "<span class='text-slate-900'>" + escapeHTML(word[i]) + "</span>";
             }
+          }
+          html += "</div>";
+          if (meaning) {
+            html += "<div class='text-xl sm:text-2xl font-bold text-indigo-600 mt-2'>" + escapeHTML(meaning) + "</div>";
           }
           displayEl.innerHTML = html;
           document.getElementById("studentInputHintText").textContent = "英文單字會自動轉成小寫比對，打完自動過關！";
